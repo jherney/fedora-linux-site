@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Fedora Linux Editions - Workstation, Server, IoT, Cloud, Spins, and Labs.">
+    <title>Fedora Editions, Spins & Labs - Fedora Linux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="glass-nav">
+        <div class="container nav-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#294172" stroke="#51a2da" stroke-width="5"/>
+                    <path d="M 40 30 C 50 30, 70 30, 70 50 C 70 70, 50 70, 40 70 M 60 50 L 30 50 M 50 20 L 50 80" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8"/>
+                    <path d="M70,50 c0,16.5-13.5,30-30,30 v-15 c8.3,0,15-6.7,15-15 H70z M40,20 c16.5,0,30,13.5,30,30 H55 c0-8.3-6.7-15-15-15 V20z" fill="#51a2da"/>
+                </svg>
+                <a href="index.html" style="color: inherit; text-decoration: none;"><span>Fedora</span></a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="editions.html">Editions & Spins</a></li>
+                    <li><a href="atomic.html">Atomic Desktops</a></li>
+                    <li><a href="four-f.html">The 4 F's</a></li>
+                    <li><a href="guide.html">Guides & Security</a></li>
+                </ul>
+            </nav>
+            <a href="editions.html" class="btn-primary-small">Get Fedora 44</a>
+        </div>
+    </header>
+
+    <main style="padding-top: 80px;">
+        <div class="container" style="padding-top: 3rem;">
+            <h1 class="section-title">Editions, Spins &amp; Labs</h1>
+        </div>
+        <!-- Official Editions -->
+        <section id="editions" class="editions-section">
+            <div class="container">
+                <h2 class="section-title">Official Editions</h2>
+                <div class="cards-grid">
+                    <div class="glass-card fade-in">
+                        <h3>Workstation</h3>
+                        <p>An elegant, easy-to-use operating system for laptops and desktops, featuring GNOME and the latest open-source development tools.</p>
+                        <a href="https://fedoraproject.org/workstation/download" target="_blank" class="card-link">Download Workstation</a>
+                    </div>
+                    <div class="glass-card fade-in">
+                        <h3>Server</h3>
+                        <p>A powerful, flexible operating system that includes the best and latest datacenter technologies, ideal for modern infrastructure.</p>
+                        <a href="https://fedoraproject.org/server/download" target="_blank" class="card-link">Download Server</a>
+                    </div>
+                    <div class="glass-card fade-in">
+                        <h3>IoT &amp; CoreOS</h3>
+                        <p>A strong foundation for IoT ecosystems, edge computing, and automatically updating container-focused operating systems.</p>
+                        <a href="https://fedoraproject.org/iot/download" target="_blank" class="card-link">Download IoT</a>
+                    </div>
+                    <div class="glass-card fade-in">
+                        <h3>Cloud</h3>
+                        <p>A minimal, highly optimized image designed for use in public and private cloud environments and virtual machines.</p>
+                        <a href="https://fedoraproject.org/cloud/download" target="_blank" class="card-link">Download Cloud</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Spins -->
+        <section id="spins" style="padding-top: 2rem;">
+            <div class="container">
+                <h2 class="section-title">Community Spins</h2>
+                <p class="lead" style="text-align: center; margin-bottom: 3rem;">Prefer a different desktop environment? Fedora Spins are alternative desktops maintained by the community.</p>
+                <div class="cards-grid">
+                    <div class="glass-card fade-in">
+                        <h4 style="color: var(--fedora-blue); font-size: 1.3rem; margin-bottom: 0.5rem;">KDE Plasma</h4>
+                        <p>A powerful, highly customizable desktop environment for power users.</p>
+                    </div>
+                    <div class="glass-card fade-in">
+                        <h4 style="color: var(--fedora-blue); font-size: 1.3rem; margin-bottom: 0.5rem;">Xfce</h4>
+                        <p>A lightweight, traditional desktop ideal for older or lower-spec hardware.</p>
+                    </div>
+                    <div class="glass-card fade-in">
+                        <h4 style="color: var(--fedora-blue); font-size: 1.3rem; margin-bottom: 0.5rem;">Cinnamon</h4>
+                        <p>A traditional, easy-to-use desktop providing a classic workflow.</p>
+                    </div>
+                    <div class="glass-card fade-in">
+                        <h4 style="color: var(--fedora-blue); font-size: 1.3rem; margin-bottom: 0.5rem;">COSMIC</h4>
+                        <p>A Rust-based desktop environment from System76, available as a Fedora spin.</p>
+                    </div>
+                    <div class="glass-card fade-in">
+                        <h4 style="color: var(--fedora-blue); font-size: 1.3rem; margin-bottom: 0.5rem;">i3 / Sway</h4>
+                        <p>Tiling window managers for keyboard-centric users who demand efficiency.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fedora Labs -->
+        <section id="labs" style="padding: 6rem 0; background: rgba(30, 41, 59, 0.4);">
+            <div class="container">
+                <h2 class="section-title">Fedora Labs</h2>
+                <p class="lead" style="text-align: center; margin-bottom: 3rem;">Curated bundles of purpose-driven software and content.</p>
+                <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="glass-card">
+                        <h5>Astronomy</h5>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Tools for amateur and professional astronomers.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h5>Design Suite</h5>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Visual design and multimedia production tools.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h5>Jam</h5>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Software for audio enthusiasts and musicians.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h5>Security Lab</h5>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Tools for security auditing and forensics.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h5>Scientific</h5>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">A bundle of numerical and scientific research tools.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container cta-container glass-panel">
+                <h2>Ready to experience Fedora 44?</h2>
+                <p>Join the Fedora community and install the latest release today.</p>
+                <a class="btn-primary cta-btn" href="https://fedoraproject.org/workstation/download" target="_blank" rel="noopener noreferrer">Download Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span>Fedora</span>
+                </div>
+                <p>An innovative community-driven project dedicated to advancing free and open source software.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">About</a></li>
+                        <li><a href="editions.html">Editions & Spins</a></li>
+                        <li><a href="atomic.html">Atomic Desktops</a></li>
+                        <li><a href="four-f.html">The 4 F's</a></li>
+                        <li><a href="guide.html">Guides & Security</a></li>
+                    </ul>
+                </div>
+                <div class="link-column">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="four-f.html">Our Foundations</a></li>
+                        <li><a href="https://ask.fedoraproject.org" target="_blank">Forum</a></li>
+                        <li><a href="https://fedoraproject.org/events" target="_blank">Events</a></li>
+                    </ul>
+                </div>
+                <div class="link-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://docs.fedoraproject.org" target="_blank">Documentation</a></li>
+                        <li><a href="https://fedoramagazine.org" target="_blank">Magazine</a></li>
+                        <li><a href="editions.html">Downloads</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Fedora Project Contributors. This is an unofficial fan site.</p>
+        </div>
+    </footer>
+</body>
+</html>

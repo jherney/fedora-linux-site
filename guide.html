@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fedora 44 Command Cheat Sheet and OS Security Guide.">
+    <title>Guides & Security - Fedora Linux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .code-block {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            color: #a5b4fc;
+            line-height: 1.5;
+        }
+        .code-comment {
+            color: #64748b;
+        }
+        .security-list {
+            list-style: none;
+            padding: 0;
+        }
+        .security-list li {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--accent);
+        }
+        .security-list strong {
+            display: block;
+            color: var(--fedora-blue);
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass-nav">
+        <div class="container nav-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#294172" stroke="#51a2da" stroke-width="5"/>
+                    <path d="M 40 30 C 50 30, 70 30, 70 50 C 70 70, 50 70, 40 70 M 60 50 L 30 50 M 50 20 L 50 80" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8"/>
+                    <path d="M70,50 c0,16.5-13.5,30-30,30 v-15 c8.3,0,15-6.7,15-15 H70z M40,20 c16.5,0,30,13.5,30,30 H55 c0-8.3-6.7-15-15-15 V20z" fill="#51a2da"/>
+                </svg>
+                <a href="index.html" style="color: inherit; text-decoration: none;"><span>Fedora</span></a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="editions.html">Editions & Spins</a></li>
+                    <li><a href="atomic.html">Atomic Desktops</a></li>
+                    <li><a href="four-f.html">The 4 F's</a></li>
+                    <li><a href="guide.html">Guides & Security</a></li>
+                </ul>
+            </nav>
+            <a href="editions.html" class="btn-primary-small">Get Fedora 44</a>
+        </div>
+    </header>
+
+    <main style="padding-top: 80px;">
+        <!-- Cheat Sheet Section -->
+        <section id="cheatsheet" style="padding: 6rem 0;">
+            <div class="container">
+                <h1 class="section-title text-left">Fedora 44 Command Cheat Sheet</h1>
+                <p class="lead">Master your system with these essential terminal commands for DNF, Flatpak, and rpm-ostree.</p>
+                
+                <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));">
+                    <div class="glass-card">
+                        <h3>DNF (Package Manager)</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Used on Workstation, Server, and Spins.</p>
+                        <div class="code-block">
+                            <span class="code-comment"># Update all packages</span><br>
+                            sudo dnf upgrade --refresh<br><br>
+                            <span class="code-comment"># Search for a package</span><br>
+                            dnf search [package_name]<br><br>
+                            <span class="code-comment"># Install a package</span><br>
+                            sudo dnf install [package_name]<br><br>
+                            <span class="code-comment"># Remove unneeded dependencies</span><br>
+                            sudo dnf autoremove
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card">
+                        <h3>Flatpak</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">The standard for GUI apps across all editions.</p>
+                        <div class="code-block">
+                            <span class="code-comment"># Install an app from Flathub</span><br>
+                            flatpak install flathub [app_id]<br><br>
+                            <span class="code-comment"># Update all Flatpaks</span><br>
+                            flatpak update<br><br>
+                            <span class="code-comment"># List installed Flatpaks</span><br>
+                            flatpak list<br><br>
+                            <span class="code-comment"># Manage permissions (with overrides)</span><br>
+                            sudo flatpak override [app_id] --filesystem=host
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3>systemd (Services)</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Manage background services and daemons.</p>
+                        <div class="code-block">
+                            <span class="code-comment"># Start a service immediately</span><br>
+                            sudo systemctl start [service]<br><br>
+                            <span class="code-comment"># Enable a service at boot</span><br>
+                            sudo systemctl enable [service]<br><br>
+                            <span class="code-comment"># Check service status</span><br>
+                            systemctl status [service]
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3>rpm-ostree (Atomic Desktops)</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Used on Silverblue, Kinoite, Sway, etc.</p>
+                        <div class="code-block">
+                            <span class="code-comment"># Upgrade the atomic base OS</span><br>
+                            rpm-ostree upgrade<br><br>
+                            <span class="code-comment"># Layer a package onto the base</span><br>
+                            rpm-ostree install [package_name]<br><br>
+                            <span class="code-comment"># Rollback to the previous deployment</span><br>
+                            rpm-ostree rollback
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Section -->
+        <section id="security" style="padding: 6rem 0; background: rgba(30, 41, 59, 0.4);">
+            <div class="container">
+                <h2 class="section-title text-left">Securing Your OS</h2>
+                <p class="lead">Fedora is highly secure by default, but taking these extra steps ensures a hardened environment for development and daily use.</p>
+                
+                <div class="glass-panel" style="padding: 3rem; border-radius: 20px; border: 1px solid var(--border-color); background: var(--bg-card);">
+                    <ul class="security-list">
+                        <li>
+                            <strong>Keep SELinux Enforcing</strong>
+                            Security-Enhanced Linux (SELinux) is active by default in Fedora. It acts as a mandatory access control architecture. Never set it to `disabled`! If an app is blocked, use `ausearch -m AVC -ts recent` to troubleshoot and fix the policy context rather than turning SELinux off.
+                        </li>
+                        <li>
+                            <strong>Manage firewalld</strong>
+                            Fedora uses `firewalld` to protect network boundaries. You can easily manage zones and ports. 
+                            <br><br>
+                            <span style="font-family: monospace; color: #a5b4fc; background: rgba(15,23,42,0.8); padding: 0.5rem; border-radius: 4px;">sudo firewall-cmd --add-service=ssh --permanent</span>
+                        </li>
+                        <li>
+                            <strong>Enable Automatic Updates</strong>
+                            Staying updated is the best security policy. For standard editions, you can enable `dnf-automatic`. On Atomic Desktops, the system can automatically stage `rpm-ostree` updates in the background to apply on the next reboot.
+                        </li>
+                        <li>
+                            <strong>Harden SSH (If Running a Server)</strong>
+                            If you are running Fedora Server or have SSH enabled on Workstation, always disable root login and enforce SSH Key authentication. Edit `/etc/ssh/sshd_config` and set `PermitRootLogin no` and `PasswordAuthentication no`.
+                        </li>
+                        <li>
+                            <strong>Full Disk Encryption (LUKS)</strong>
+                            Always select "Encrypt my data" during the Anaconda installer setup. LUKS ensures that if your laptop is lost or stolen, your data remains completely inaccessible without the decryption passphrase.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container cta-container glass-panel">
+                <h2>Ready to experience Fedora 44?</h2>
+                <p>Join the Fedora community and install the latest release today.</p>
+                <a class="btn-primary cta-btn" href="editions.html">Download Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span>Fedora</span>
+                </div>
+                <p>An innovative community-driven project dedicated to advancing free and open source software.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">About</a></li>
+                        <li><a href="editions.html">Editions & Spins</a></li>
+                        <li><a href="atomic.html">Atomic Desktops</a></li>
+                        <li><a href="four-f.html">The 4 F's</a></li>
+                        <li><a href="guide.html">Guides & Security</a></li>
+                    </ul>
+                </div>
+                <div class="link-column">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="four-f.html">Our Foundations</a></li>
+                        <li><a href="https://ask.fedoraproject.org" target="_blank">Forum</a></li>
+                        <li><a href="https://fedoraproject.org/events" target="_blank">Events</a></li>
+                    </ul>
+                </div>
+                <div class="link-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://docs.fedoraproject.org" target="_blank">Documentation</a></li>
+                        <li><a href="https://fedoramagazine.org" target="_blank">Magazine</a></li>
+                        <li><a href="editions.html">Downloads</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Fedora Project Contributors. This is an unofficial fan site.</p>
+        </div>
+    </footer>
+</body>
+</html>
